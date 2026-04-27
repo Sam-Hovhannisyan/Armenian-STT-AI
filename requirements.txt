@@ -1,0 +1,62 @@
+# ============================================================================
+# Armenian Whisper Telegram Bot - Production Requirements (Python 3.12)
+# ============================================================================
+# System Requirements: 
+#   - FFmpeg (sudo apt install ffmpeg)
+#   - NVIDIA Driver 580+ (Detected: 580.126.18)
+#   - CUDA 13.0 (Detected)
+# ============================================================================
+
+# --- Core Speech Recognition ---
+# Using GitHub source to fix Python 3.12 'pkg_resources' build errors
+git+https://github.com/openai/whisper.git
+
+# --- Audio Processing & Science Stack ---
+# Versions pinned for Python 3.12 compatibility
+numpy==1.26.4
+scipy==1.12.0
+librosa==0.10.1
+soundfile==0.12.1
+pydub==0.25.1
+
+# --- Telegram Bot Framework ---
+# Keep this aligned with jupyterlab's httpx>=0.25 requirement
+python-telegram-bot==22.7
+requests==2.31.0
+
+# --- Utilities ---
+python-dotenv==1.0.1
+tqdm==4.66.2
+setuptools>=69.0.0
+
+# ============================================================================
+# PYTORCH INSTALLATION (MANUAL STEP FOR CUDA 13.0)
+# ============================================================================
+# RUN THIS COMMAND FIRST:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+# ============================================================================
+
+# ============================================================================
+# Fine-Tuning Extra Requirements
+# Install AFTER requirements.txt and PyTorch CUDA
+# pip install -r requirements_finetune.txt
+# ============================================================================
+
+# Hugging Face ecosystem
+transformers>=4.40.0
+datasets>=2.19.0
+accelerate>=0.30.0
+evaluate>=0.4.2
+huggingface_hub>=0.23.0
+
+# Parameter-Efficient Fine-Tuning (LoRA)
+peft>=0.11.0
+
+# 4-bit quantization — enables large-v3 on 6 GB VRAM
+bitsandbytes>=0.43.1
+
+# Metrics
+jiwer>=3.0.4
+
+# Notebook extras
+ipywidgets>=8.1.0
